@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple Selection Screen</title>
+<link rel="stylesheet" href="./style.css">
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 50px;
+  }
+  .screen {
+    display: none;
+  }
+  .active {
+    display: block;
+  }
+  button {
+    display: block;
+    margin: 10px auto;
+    padding: 10px 20px;
+    font-size: 16px;
+  }
+</style>
+</head>
+<body>
+
+<div id="main" class="screen active">
+  <h1>Select a Topic</h1>
+  <button onclick="show('space')">Ramen</button>
+  <button onclick="show('ocean')">Burger</button>
+  <button onclick="show('tech')">Pizza</button>
+</div>
+
+<div id="space" class="screen">
+  <h2>Ramen</h2>
+  <p>Ramen is a dish in Japan, mainly consisting of noodles and a broth/sauce.</p>
+  <button onclick="back()">Back</button>
+</div>
+
+<div id="ocean" class="screen">
+  <h2>Burger</h2>.
+  <p>Burgers are a food that are mostly sold in fast food places as a main dish.</p>
+  <button onclick="back()">Back</button>
+</div>
+
+<div id="tech" class="screen">
+  <h2>Pizza</h2>
+  <p>Pizzas are a dish from Italy consisting of a dough base, sauce and cheese with extra toppings.</p>
+  <button onclick="back()">Back</button>
+</div>
+
+<script>
+  function show(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  function back() {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('main').classList.add('active');
+  }
+</script>
+
+</body>
+</html>
